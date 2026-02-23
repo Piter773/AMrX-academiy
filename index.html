@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMrX Academy - Образовательная платформа</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0a0a0f;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa 0%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #7c3aed 0%, #f59e0b 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 10px;
+            background: rgba(30, 30, 45, 0.8);
+            padding: 5px;
+            border-radius: 25px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .nav-tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            color: white;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #7c3aed;
+            color: #a78bfa;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7c3aed 0%, #f59e0b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 50px;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .page-header p {
+            color: #64748b;
+        }
+
+        /* Subject Selector */
+        .subject-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            padding: 15px;
+            background: rgba(30, 30, 45, 0.5);
+            border-radius: 15px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .subject-tab {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subject-tab:hover {
+            border-color: #a78bfa;
+            color: #fff;
+        }
+
+        .subject-tab.active {
+            background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Course Grid */
+        .lectures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+        }
+
+        .lecture-card {
+            background: linear-gradient(145deg, #1a1a2e 0%, #16162a 100%);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lecture-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.2);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .level-beginner {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .level-intermediate {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .level-advanced {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .topic-tag {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.1);
+            color: #a78bfa;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8em;
+            margin-bottom: 12px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .lecture-card h3 {
+            font-size: 1.25em;
+            margin-bottom: 10px;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .lecture-card p {
+            color: #64748b;
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .lecture-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .duration {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #64748b;
+            font-size: 0.9em;
+        }
+
+        .watch-btn {
+            background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s;
+        }
+
+        .watch-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Lecture Modal */
+        .lecture-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .lecture-modal.active {
+            display: block;
+        }
+
+        .lecture-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: #0f0f1a;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            min-height: 95vh;
+        }
+
+        .lecture-header {
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: #0f0f1a;
+            z-index: 100;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .lecture-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            background: transparent;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .nav-btn.active {
+            background: rgba(139, 92, 246, 0.2);
+            color: #fff;
+            border-color: #8b5cf6;
+        }
+
+        .nav-btn:hover {
+            border-color: #a78bfa;
+            color: #fff;
+        }
+
+        .close-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .close-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .lecture-body {
+            padding: 30px;
+        }
+
+        .content-section h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .content-section h3 {
+            font-size: 1.3em;
+            margin: 25px 0 15px;
+            color: #a78bfa;
+        }
+
+        .content-section p {
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .content-section ul {
+            margin: 15px 0;
+            padding-left: 25px;
+            color: #94a3b8;
+        }
+
+        .content-section li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .content-section strong {
+            color: #fff;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #0a0a0f;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: rgba(139, 92, 246, 0.1);
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+        }
+
+        .code-lang {
+            color: #a78bfa;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: #94a3b8;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            border-color: #a78bfa;
+            color: #fff;
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .code-content {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .code-content pre {
+            margin: 0;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: #4ade80;
+        }
+
+        /* Code View */
+        .code-view {
+            display: none;
+        }
+
+        .code-view.active {
+            display: block;
+        }
+
+        .code-editor-full {
+            background: #0a0a0f;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            overflow: hidden;
+        }
+
+        .editor-toolbar {
+            background: rgba(139, 92, 246, 0.1);
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+        }
+
+        .editor-textarea {
+            width: 100%;
+            min-height: 400px;
+            background: #0a0a0f;
+            border: none;
+            padding: 20px;
+            color: #4ade80;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .output-panel {
+            margin-top: 20px;
+            padding: 20px;
+            background: #0a0a0f;
+            border-radius: 12px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            display: none;
+        }
+
+        .output-panel.active {
+            display: block;
+        }
+
+        /* Notebook for English */
+        .notebook-container {
+            background: #fef3c7;
+            border-radius: 12px;
+            padding: 30px;
+            color: #1f2937;
+            font-family: 'Georgia', serif;
+            min-height: 500px;
+        }
+
+        .notebook-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #d1d5db;
+        }
+
+        .notebook-title {
+            font-size: 1.2em;
+            color: #4b5563;
+        }
+
+        .notebook-area {
+            width: 100%;
+            min-height: 400px;
+            background: transparent;
+            border: none;
+            font-family: 'Georgia', serif;
+            font-size: 16px;
+            line-height: 2;
+            resize: vertical;
+            outline: none;
+            background-image: linear-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 100% 2rem;
+            line-height: 2rem;
+        }
+
+        /* Auth Modal */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .auth-modal.active {
+            display: flex;
+        }
+
+        .auth-box {
+            background: linear-gradient(145deg, #1a1a2e 0%, #16162a 100%);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .auth-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            background: rgba(10, 10, 15, 0.5);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 1em;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #a78bfa;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 0.9em;
+        }
+
+        .auth-footer a {
+            color: #a78bfa;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .lectures-grid { grid-template-columns: 1fr; }
+            .main-content { padding: 20px; }
+            nav { padding: 15px 20px; }
+            .nav-center { display: none; }
+            .subject-tabs { overflow-x: auto; flex-wrap: nowrap; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo" onclick="showSubject('data-science')">
+            <div class="logo-icon">A</div>
+            AMrX Academy
+        </div>
+        
+        <div class="nav-center">
+            <button class="nav-tab active" onclick="setMainTab('lectures')">
+                📚 Лекции
+            </button>
+            <button class="nav-tab" onclick="setMainTab('tests')">
+                📝 Тесты
+            </button>
+            <button class="nav-tab" onclick="setMainTab('practice')">
+                💻 Практика
+            </button>
+        </div>
+
+        <div class="nav-user" id="navUser">
+            <button class="btn btn-primary" onclick="openAuthModal()">Войти</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Content loaded by JS -->
+    </div>
+
+    <!-- Lecture Modal -->
+    <div class="lecture-modal" id="lectureModal">
+        <div class="lecture-container">
+            <div class="lecture-header">
+                <div class="lecture-nav">
+                    <button class="nav-btn active" onclick="switchLectureTab('theory')">
+                        📖 Лекция
+                    </button>
+                    <button class="nav-btn" onclick="switchLectureTab('code')">
+                        💻 Код
+                    </button>
+                </div>
+                <button class="close-btn" onclick="closeLectureModal()">Закрыть</button>
+            </div>
+            
+            <div class="lecture-body">
+                <div id="lectureTheory" class="content-section"></div>
+                <div id="lectureCode" class="code-view"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-box">
+            <h2 id="authTitle">Вход</h2>
+            <form id="authForm">
+                <div class="form-group" id="nameField">
+                    <label>Имя</label>
+                    <input type="text" id="userName" placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="userEmail" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="userPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn" id="authSubmit">
+                    Войти
+                </button>
+            </form>
+            <div class="auth-footer">
+                <span id="authFooterText">Нет аккаунта?</span>
+                <a onclick="toggleAuthMode()" id="authToggle">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Storage
+        const Storage = {
+            users: () => JSON.parse(localStorage.getItem('amrx_users') || '[]'),
+            saveUsers: (u) => localStorage.setItem('amrx_users', JSON.stringify(u)),
+            current: () => JSON.parse(localStorage.getItem('amrx_current') || 'null'),
+            setCurrent: (u) => localStorage.setItem('amrx_current', JSON.stringify(u)),
+        };
+
+        let currentUser = null;
+        let isLogin = true;
+        let currentLecture = null;
+        let currentSubject = 'data-science';
+        let mainTab = 'lectures';
+
+        // All subjects data with multiple lectures
+        const subjectsData = {
+            'data-science': {
+                name: 'Data Science',
+                icon: '📊',
+                lectures: [
+                    {
+                        id: 'ds-1',
+                        title: 'Введение в Data Science',
+                        topic: 'Основы',
+                        level: 'beginner',
+                        duration: '45 мин',
+                        description: 'Основные концепции, инструменты и карьерные возможности',
+                        content: {
+                            theory: `
+                                <h2>Введение в Data Science</h2>
+                                <h3>Что такое Data Science?</h3>
+                                <p>Data Science — это междисциплинарная область, использующая научные методы, процессы, алгоритмы и системы для извлечения знаний из данных.</p>
+                                
+                                <h3>Основные компоненты</h3>
+                                <ul>
+                                    <li><strong>Сбор данных</strong> — веб-скрапинг, API, базы данных</li>
+                                    <li><strong>Очистка данных</strong> — обработка пропусков, дубликатов</li>
+                                    <li><strong>Анализ</strong> — статистика, визуализация, ML</li>
+                                    <li><strong>Интерпретация</strong> — бизнес-инсайты, решения</li>
+                                </ul>
+
+                                <h3>Инструменты</h3>
+                                <p>Python, R, SQL, Jupyter Notebook, Tableau, TensorFlow</p>
+                            `,
+                            code: `import pandas as pd
+import numpy as np
+
+# Создание DataFrame
+data = {
+    'name': ['Alice', 'Bob', 'Charlie', 'Diana'],
+    'age': [25, 30, 35, 28],
+    'salary': [50000, 60000, 75000, 65000]
+}
+
+df = pd.DataFrame(data)
+print(df.describe())
+print(f"Средний возраст: {df['age'].mean()}")`
+                        }
+                    },
+                    {
+                        id: 'ds-2',
+                        title: 'Python для Data Science',
+                        topic: 'Python',
+                        level: 'beginner',
+                        duration: '60 мин',
+                        description: 'Основы Python: синтаксис, структуры данных, функции',
+                        content: {
+                            theory: `
+                                <h2>Python для Data Science</h2>
+                                <h3>Почему Python?</h3>
+                                <p>Простой синтаксис, огромное сообщество, богатая экосистема библиотек.</p>
+                                
+                                <h3>Ключевые библиотеки</h3>
+                                <ul>
+                                    <li><strong>NumPy</strong> — числовые вычисления</li>
+                                    <li><strong>Pandas</strong> — работа с таблицами</li>
+                                    <li><strong>Matplotlib</strong> — визуализация</li>
+                                    <li><strong>Scikit-learn</strong> — машинное обучение</li>
+                                </ul>
+                            `,
+                            code: `# Основы Python
+numbers = [1, 2, 3, 4, 5]
+squares = [x**2 for x in numbers]
+
+# Словари
+user = {"name": "Alice", "age": 25, "city": "Moscow"}
+
+# Функции
+def greet(name):
+    return f"Hello, {name}!"
+
+print(greet("Data Scientist"))`
+                        }
+                    },
+                    {
+                        id: 'ds-3',
+                        title: 'Pandas: Работа с данными',
+                        topic: 'Pandas',
+                        level: 'beginner',
+                        duration: '55 мин',
+                        description: 'Основы библиотеки Pandas для анализа данных',
+                        content: {
+                            theory: `
+                                <h2>Pandas: Работа с данными</h2>
+                                <h3>DataFrame и Series</h3>
+                                <p>DataFrame — двумерная таблица данных, Series — одномерный массив.</p>
+                                
+                                <h3>Основные операции</h3>
+                                <ul>
+                                    <li>Чтение CSV, Excel, SQL</li>
+                                    <li>Фильтрация и сортировка</li>
+                                    <li>Группировка (groupby)</li>
+                                    <li>Обработка пропущенных значений</li>
+                                </ul>
+                            `,
+                            code: `import pandas as pd
+
+# Чтение данных
+df = pd.read_csv('data.csv')
+
+# Фильтрация
+it_dept = df[df['department'] == 'IT']
+
+# Группировка
+stats = df.groupby('department')['salary'].agg(['mean', 'max'])
+
+# Сортировка
+df_sorted = df.sort_values('salary', ascending=False)`
+                        }
+                    },
+                    {
+                        id: 'ds-4',
+                        title: 'NumPy: Числовые вычисления',
+                        topic: 'NumPy',
+                        level: 'intermediate',
+                        duration: '50 мин',
+                        description: 'Эффективные числовые вычисления с NumPy',
+                        content: {
+                            theory: `
+                                <h2>NumPy: Числовые вычисления</h2>
+                                <h3>Преимущества NumPy</h3>
+                                <p>В 10-100 раз быстрее Python списков благодаря векторизации.</p>
+                                
+                                <h3>Ключевые возможности</h3>
+                                <ul>
+                                    <li>Многомерные массивы (ndarray)</li>
+                                    <li>Математические операции</li>
+                                    <li>Линейная алгебра</li>
+                                    <li>Случайные числа</li>
+                                </ul>
+                            `,
+                            code: `import numpy as np
+
+# Создание массивов
+arr = np.array([1, 2, 3, 4, 5])
+matrix = np.random.randn(3, 3)
+
+# Операции
+print(arr * 2)  # Векторизация
+print(np.dot(arr, arr))  # Скалярное произведение
+print(np.mean(matrix, axis=0))  # Среднее по столбцам`
+                        }
+                    },
+                    {
+                        id: 'ds-5',
+                        title: 'Визуализация данных',
+                        topic: 'Matplotlib',
+                        level: 'intermediate',
+                        duration: '45 мин',
+                        description: 'Создание графиков и диаграмм',
+                        content: {
+                            theory: `
+                                <h2>Визуализация данных</h2>
+                                <h3>Зачем визуализировать?</h3>
+                                <p>Понимание паттернов, коммуникация результатов, поиск аномалий.</p>
+                                
+                                <h3>Типы графиков</h3>
+                                <ul>
+                                    <li>Линейные графики — тренды во времени</li>
+                                    <li>Гистограммы — распределение</li>
+                                    <li>Scatter plots — корреляции</li>
+                                    <li>Heatmaps — матрицы корреляций</li>
+                                </ul>
+                            `,
+                            code: `import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Линейный график
+x = np.linspace(0, 10, 100)
+plt.plot(x, np.sin(x))
+plt.title('Sine Wave')
+plt.show()
+
+# Гистограмма
+data = np.random.normal(0, 1, 1000)
+plt.hist(data, bins=30)
+plt.show()`
+                        }
+                    },
+                    {
+                        id: 'ds-6',
+                        title: 'Введение в Machine Learning',
+                        topic: 'ML',
+                        level: 'advanced',
+                        duration: '70 мин',
+                        description: 'Основы машинного обучения и первые модели',
+                        content: {
+                            theory: `
+                                <h2>Введение в Machine Learning</h2>
+                                <h3>Типы обучения</h3>
+                                <ul>
+                                    <li><strong>Supervised</strong> — с учителем (есть правильные ответы)</li>
+                                    <li><strong>Unsupervised</strong> — без учителя (кластеризация)</li>
+                                    <li><strong>Reinforcement</strong> — с подкреплением</li>
+                                </ul>
+                                
+                                <h3>Задачи</h3>
+                                <p>Классификация, регрессия, кластеризация, снижение размерности.</p>
+                            `,
+                            code: `from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+# Данные
+X = [[1], [2], [3], [4], [5]]
+y = [2, 4, 6, 8, 10]
+
+# Модель
+model = LinearRegression()
+model.fit(X, y)
+
+# Предсказание
+print(model.predict([[6]]))  # [[12]]`
+                        }
+                    },
+                    {
+                        id: 'ds-7',
+                        title: 'Deep Learning основы',
+                        topic: 'Deep Learning',
+                        level: 'advanced',
+                        duration: '80 мин',
+                        description: 'Нейронные сети с TensorFlow/Keras',
+                        content: {
+                            theory: `
+                                <h2>Deep Learning основы</h2>
+                                <h3>Нейронные сети</h3>
+                                <p>Модели, вдохновленные мозгом: входной слой, скрытые слои, выходной слой.</p>
+                                
+                                <h3>Ключевые концепции</h3>
+                                <ul>
+                                    <li>Активационные функции (ReLU, Sigmoid)</li>
+                                    <li>Функции потерь</li>
+                                    <li>Оптимизаторы (Adam, SGD)</li>
+                                    <li>Dropout — регуляризация</li>
+                                </ul>
+                            `,
+                            code: `import tensorflow as tf
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(64, activation='relu'),
+    tf.keras.layers.Dropout(0.2),
+    tf.keras.layers.Dense(10, activation='softmax')
+])
+
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])`
+                        }
+                    }
+                ]
+            },
+            
+            'android': {
+                name: 'Android Разработка',
+                icon: '📱',
+                lectures: [
+                    {
+                        id: 'and-1',
+                        title: 'Введение в Android',
+                        topic: 'Основы',
+                        level: 'beginner',
+                        duration: '40 мин',
+                        description: 'Архитектура Android, Android Studio, первая программа',
+                        content: {
+                            theory: `
+                                <h2>Введение в Android</h2>
+                                <h3>Платформа Android</h3>
+                                <p>Операционная система на базе Linux для мобильных устройств.</p>
+                                
+                                <h3>Компоненты приложения</h3>
+                                <ul>
+                                    <li><strong>Activities</strong> — экраны приложения</li>
+                                    <li><strong>Services</strong> — фоновые операции</li>
+                                    <li><strong>Broadcast Receivers</strong> — обработка событий</li>
+                                    <li><strong>Content Providers</strong> — доступ к данным</li>
+                                </ul>
+                            `,
+                            code: `// MainActivity.kt
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        
+        val button = findViewById<Button>(R.id.button)
+        button.setOnClickListener {
+            Toast.makeText(this, "Hello Android!", Toast.LENGTH_SHORT).show()
+        }
+    }
+}`
+                        }
+                    },
+                    {
+                        id: 'and-2',
+                        title: 'Kotlin основы',
+                        topic: 'Kotlin',
+                        level: 'beginner',
+                        duration: '70 мин',
+                        description: 'Синтаксис Kotlin: переменные, функции, классы',
+                        content: {
+                            theory: `
+                                <h2>Kotlin основы</h2>
+                                <h3>Почему Kotlin?</h3>
+                                <p>Современный, безопасный, лаконичный. Официальный язык Android с 2017.</p>
+                                
+                                <h3>Особенности</h3>
+                                <ul>
+                                    <li>Null-safety — защита от NPE</li>
+                                    <li>Extension functions</li>
+                                    <li>Data classes</li>
+                                    <li>Coroutines — асинхронность</li>
+                                </ul>
+                            `,
+                            code: `// Переменные
+val name: String = "Android"  // неизменяемая
+var version = 12              // изменяемая (тип выведен)
+
+// Функции
+fun greet(name: String): String {
+    return "Hello, $name!"
+}
+
+// Data class
+data class User(val id: Int, val name: String, val email: String)
+
+// Null safety
+var nullable: String? = null
+val length = nullable?.length ?: 0`
+                        }
+                    },
+                    {
+                        id: 'and-3',
+                        title: 'UI/UX Дизайн',
+                        topic: 'XML Layout',
+                        level: 'beginner',
+                        duration: '55 мин',
+                        description: 'Создание интерфейсов с ConstraintLayout',
+                        content: {
+                            theory: `
+                                <h2>UI/UX Дизайн</h2>
+                                <h3>ConstraintLayout</h3>
+                                <p>Гибкий layout для создания сложных интерфейсов с плоской иерархией.</p>
+                                
+                                <h3>Material Design</h3>
+                                <ul>
+                                    <li>Цвета и типографика</li>
+                                    <li>Elevation и тени</li>
+                                    <li>Анимации</li>
+                                    <li>Bottom Navigation, FAB</li>
+                                </ul>
+                            `,
+                            code: `<!-- activity_main.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout 
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Click Me"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+        
+</androidx.constraintlayout.widget.ConstraintLayout>`
+                        }
+                    },
+                    {
+                        id: 'and-4',
+                        title: 'Работа с API',
+                        topic: 'Retrofit',
+                        level: 'intermediate',
+                        duration: '60 мин',
+                        description: 'Сетевые запросы с Retrofit и Coroutines',
+                        content: {
+                            theory: `
+                                <h2>Работа с API</h2>
+                                <h3>Retrofit</h3>
+                                <p>Типобезопасный HTTP клиент для Android и Java.</p>
+                                
+                                <h3>Coroutines</h3>
+                                <p>Легковесные потоки для асинхронных операций без callback hell.</p>
+                            `,
+                            code: `// API Interface
+interface ApiService {
+    @GET("users/{id}")
+    suspend fun getUser(@Path("id") id: Int): User
+    
+    @POST("users")
+    suspend fun createUser(@Body user: User): Response<User>
+}
+
+// Использование
+lifecycleScope.launch {
+    try {
+        val user = apiService.getUser(1)
+        textView.text = user.name
+    } catch (e: Exception) {
+        Toast.makeText(context, "Error", Toast.LENGTH_SHORT).show()
+    }
+}`
+                        }
+                    },
+                    {
+                        id: 'and-5',
+                        title: 'Базы данных Room',
+                        topic: 'Room',
+                        level: 'intermediate',
+                        duration: '65 мин',
+                        description: 'Локальное хранение данных с Room',
+                        content: {
+                            theory: `
+                                <h2>Базы данных Room</h2>
+                                <h3>Room</h3>
+                                <p>Abstraction layer над SQLite. Compile-time проверка SQL запросов.</p>
+                                
+                                <h3>Компоненты</h3>
+                                <ul>
+                                    <li><strong>Entity</strong> — таблица БД</li>
+                                    <li><strong>DAO</strong> — методы доступа к данным</li>
+                                    <li><strong>Database</strong> — основной класс БД</li>
+                                </ul>
+                            `,
+                            code: `@Entity
+data class User(
+    @PrimaryKey val id: Int,
+    @ColumnInfo(name = "first_name") val firstName: String?,
+    @ColumnInfo(name = "last_name") val lastName: String?
+)
+
+@Dao
+interface UserDao {
+    @Query("SELECT * FROM user")
+    fun getAll(): List<User>
+    
+    @Insert
+    fun insertAll(vararg users: User)
+}`
+                        }
+                    },
+                    {
+                        id: 'and-6',
+                        title: 'Jetpack Compose',
+                        topic: 'Compose',
+                        level: 'advanced',
+                        duration: '75 мин',
+                        description: 'Современный декларативный UI toolkit',
+                        content: {
+                            theory: `
+                                <h2>Jetpack Compose</h2>
+                                <h3>Декларативный подход</h3>
+                                <p>Описываем UI как функцию от состояния. Нет XML!</p>
+                                
+                                <h3>Преимущества</h3>
+                                <ul>
+                                    <li>Меньше кода</li>
+                                    <li>Интуитивный Kotlin API</li>
+                                    <li>Живые превью</li>
+                                    <li>Анимации из коробки</li>
+                                </ul>
+                            `,
+                            code: `@Composable
+fun Greeting(name: String) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "Hello, $name!",
+            style = MaterialTheme.typography.h4
+        )
+        Button(onClick = { /* do something */ }) {
+            Text("Click me")
+        }
+    }
+}`
+                        }
+                    }
+                ]
+            },
+
+            'frontend': {
+                name: 'Frontend Разработка',
+                icon: '💻',
+                lectures: [
+                    {
+                        id: 'fe-1',
+                        title: 'HTML5 и семантика',
+                        topic: 'HTML',
+                        level: 'beginner',
+                        duration: '45 мин',
+                        description: 'Структура веб-страниц, семантические теги',
+                        content: {
+                            theory: `
+                                <h2>HTML5 и семантика</h2>
+                                <h3>Семантические теги</h3>
+                                <p>Теги с смыслом: header, nav, main, article, section, aside, footer.</p>
+                                
+                                <h3>Преимущества семантики</h3>
+                                <ul>
+                                    <li>Доступность (Accessibility)</li>
+                                    <li>SEO оптимизация</li>
+                                    <li>Читаемость кода</li>
+                                    <li>Поддержка screen readers</li>
+                                </ul>
+                            `,
+                            code: `<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Page</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Главная</a>
+            <a href="/about">О нас</a>
+        </nav>
+    </header>
+    
+    <main>
+        <article>
+            <h1>Заголовок статьи</h1>
+            <p>Содержимое...</p>
+        </article>
+        
+        <aside>
+            <h2>Боковая панель</h2>
+        </aside>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 Company</p>
+    </footer>
+</body>
+</html>`
+                        }
+                    },
+                    {
+                        id: 'fe-2',
+                        title: 'CSS3 и Flexbox',
+                        topic: 'CSS',
+                        level: 'beginner',
+                        duration: '60 мин',
+                        description: 'Стилизация, адаптивный дизайн, Flexbox и Grid',
+                        content: {
+                            theory: `
+                                <h2>CSS3 и Flexbox</h2>
+                                <h3>Flexbox</h3>
+                                <p>One-dimensional layout method для распределения пространства.</p>
+                                
+                                <h3>Основные свойства</h3>
+                                <ul>
+                                    <li>display: flex</li>
+                                    <li>justify-content (главная ось)</li>
+                                    <li>align-items (поперечная ось)</li>
+                                    <li>flex-wrap</li>
+                                    <li>gap</li>
+                                </ul>
+                            `,
+                            code: `.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.item {
+    flex: 1 1 300px; /* grow shrink basis */
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+/* Grid */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}`
+                        }
+                    },
+                    {
+                        id: 'fe-3',
+                        title: 'JavaScript ES6+',
+                        topic: 'JavaScript',
+                        level: 'beginner',
+                        duration: '80 мин',
+                        description: 'Современный JavaScript: стрелочные функции, модули, async/await',
+                        content: {
+                            theory: `
+                                <h2>JavaScript ES6+</h2>
+                                <h3>Ключевые фичи ES6</h3>
+                                <ul>
+                                    <li>let/const вместо var</li>
+                                    <li>Arrow functions</li>
+                                    <li>Template literals</li>
+                                    <li>Destructuring</li>
+                                    <li>Spread/Rest операторы</li>
+                                    <li>Modules (import/export)</li>
+                                </ul>
+                                
+                                <h3>Async/Await</h3>
+                                <p>Синтаксический сахар для работы с Promise.</p>
+                            `,
+                            code: `// Arrow functions
+const sum = (a, b) => a + b;
+
+// Destructuring
+const { name, age } = user;
+const [first, second] = array;
+
+// Spread
+const newArray = [...oldArray, 4, 5];
+const newObject = { ...oldObject, newProp: 'value' };
+
+// Async/Await
+async function fetchData() {
+    try {
+        const response = await fetch('/api/data');
+        const data = await response.json();
+        return data;
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}`
+                        }
+                    },
+                    {
+                        id: 'fe-4',
+                        title: 'React основы',
+                        topic: 'React',
+                        level: 'intermediate',
+                        duration: '75 мин',
+                        description: 'Компоненты, Props, State, Hooks',
+                        content: {
+                            theory: `
+                                <h2>React основы</h2>
+                                <h3>Компонентный подход</h3>
+                                <p>UI строится из независимых, переиспользуемых компонентов.</p>
+                                
+                                <h3>Hooks</h3>
+                                <ul>
+                                    <li>useState — состояние компонента</li>
+                                    <li>useEffect — side effects</li>
+                                    <li>useContext — контекст</li>
+                                    <li>useReducer — сложное состояние</li>
+                                </ul>
+                            `,
+                            code: `import React, { useState, useEffect } from 'react';
+
+function Counter() {
+    const [count, setCount] = useState(0);
+    
+    useEffect(() => {
+        document.title = \`Count: \${count}\`;
+    }, [count]);
+    
+    return (
+        <div>
+            <p>Вы нажали {count} раз</p>
+            <button onClick={() => setCount(count + 1)}>
+                Нажми меня
+            </button>
+        </div>
+    );
+}`
+                        }
+                    },
+                    {
+                        id: 'fe-5',
+                        title: 'TypeScript',
+                        topic: 'TypeScript',
+                        level: 'intermediate',
+                        duration: '70 мин',
+                        description: 'Типизация JavaScript, интерфейсы, дженерики',
+                        content: {
+                            theory: `
+                                <h2>TypeScript</h2>
+                                <h3>Зачем TypeScript?</h3>
+                                <p>Статическая типизация находит ошибки на этапе компиляции, автокомплит, рефакторинг.</p>
+                                
+                                <h3>Основы</h3>
+                                <ul>
+                                    <li>Типы: string, number, boolean, array, tuple</li>
+                                    <li>Interfaces — описание объектов</li>
+                                    <li>Types — алиасы типов</li>
+                                    <li>Generics — обобщенные типы</li>
+                                    <li>Enums — перечисления</li>
+                                </ul>
+                            `,
+                            code: `// Interface
+interface User {
+    id: number;
+    name: string;
+    email: string;
+    isActive?: boolean; // optional
+}
+
+// Function with types
+function greet(user: User): string {
+    return \`Hello, \${user.name}!\`;
+}
+
+// Generic
+function identity<T>(arg: T): T {
+    return arg;
+}
+
+// Enum
+enum Status {
+    Pending = 'PENDING',
+    Approved = 'APPROVED',
+    Rejected = 'REJECTED'
+}`
+                        }
+                    },
+                    {
+                        id: 'fe-6',
+                        title: 'Next.js и SSR',
+                        topic: 'Next.js',
+                        level: 'advanced',
+                        duration: '85 мин',
+                        description: 'Server-side rendering, статическая генерация, API routes',
+                        content: {
+                            theory: `
+                                <h2>Next.js и SSR</h2>
+                                <h3>Рендеринг в Next.js</h3>
+                                <ul>
+                                    <li><strong>SSR</strong> — Server-Side Rendering (getServerSideProps)</li>
+                                    <li><strong>SSG</strong> — Static Site Generation (getStaticProps)</li>
+                                    <li><strong>ISR</strong> — Incremental Static Regeneration</li>
+                                    <li><strong>CSR</strong> — Client-Side Rendering</li>
+                                </ul>
+                                
+                                <h3>Преимущества</h3>
+                                <p>SEO, производительность, автоматический code splitting.</p>
+                            `,
+                            code: `// pages/index.tsx
+import { GetStaticProps } from 'next';
+
+interface Props {
+    posts: Post[];
+}
+
+export default function Home({ posts }: Props) {
+    return (
+        <div>
+            {posts.map(post => (
+                <article key={post.id}>
+                    <h2>{post.title}</h2>
+                </article>
+            ))}
+        </div>
+    );
+}
+
+export const getStaticProps: GetStaticProps = async () => {
+    const res = await fetch('https://api.example.com/posts');
+    const posts = await res.json();
+    
+    return {
+        props: { posts },
+        revalidate: 60 // ISR
+    };
+};`
+                        }
+                    }
+                ]
+            },
+
+            'english-0': {
+                name: 'Английский Level 0 (A1)',
+                icon: '🇬🇧',
+                lectures: [
+                    {
+                        id: 'en0-1',
+                        title: 'Алфавит и произношение',
+                        topic: 'Basics',
+                        level: 'beginner',
+                        duration: '30 мин',
+                        description: 'Английский алфавит, звуки, произношение',
+                        content: {
+                            theory: `
+                                <h2>Алфавит и произношение</h2>
+                                <h3>Английский алфавит</h3>
+                                <p>26 букв, 5 гласных (a, e, i, o, u), 21 согласная.</p>
+                                
+                                <h3>Сложные звуки</h3>
+                                <ul>
+                                    <li>th [θ] — think, this</li>
+                                    <li>r — произносится мягче, чем в русском</li>
+                                    <li>w [w] — what, where</li>
+                                    <li>h [h] — всегда произносится</li>
+                                </ul>
+
+                                <h3>Правила чтения</h3>
+                                <p>Гласные читаются по-разному в открытом и закрытом слоге.</p>
+                            `,
+                            code: `// Примеры произношения
+A a [ei] — name, cake, date
+E e [i:] — he, she, we
+I i [ai] — like, time, fine
+O o [əu] — go, no, home
+U u [ju:] — you, student, music
+
+// Закрытый слог
+A a [æ] — cat, map, bag
+E e [e] — pen, bed, red`
+                        }
+                    },
+                    {
+                        id: 'en0-2',
+                        title: 'Базовые фразы',
+                        topic: 'Phrases',
+                        level: 'beginner',
+                        duration: '25 мин',
+                        description: 'Приветствия, представление, прощания',
+                        content: {
+                            theory: `
+                                <h2>Базовые фразы</h2>
+                                <h3>Приветствия</h3>
+                                <ul>
+                                    <li>Hello! / Hi! — Привет!</li>
+                                    <li>Good morning! — Доброе утро!</li>
+                                    <li>Good afternoon! — Добрый день!</li>
+                                    <li>Good evening! — Добрый вечер!</li>
+                                </ul>
+
+                                <h3>Представление</h3>
+                                <ul>
+                                    <li>My name is... — Меня зовут...</li>
+                                    <li>Nice to meet you! — Приятно познакомиться!</li>
+                                    <li>How are you? — Как дела?</li>
+                                    <li>I'm fine, thank you! — Хорошо, спасибо!</li>
+                                </ul>
+                            `,
+                            code: `// Диалог
+A: Hello! What's your name?
+B: Hi! My name is Anna. And you?
+A: I'm Mike. Nice to meet you!
+B: Nice to meet you too!
+
+// Ответы на How are you?
+I'm fine, thanks.
+I'm good.
+Not bad.
+So-so.`
+                        }
+                    },
+                    {
+                        id: 'en0-3',
+                        title: 'Числа и даты',
+                        topic: 'Numbers',
+                        level: 'beginner',
+                        duration: '35 мин',
+                        description: 'Числа от 1 до 100, дни недели, месяцы',
+                        content: {
+                            theory: `
+                                <h2>Числа и даты</h2>
+                                <h3>Числа 1-20</h3>
+                                <p>1-one, 2-two, 3-three, 4-four, 5-five, 6-six, 7-seven, 8-eight, 9-nine, 10-ten...</p>
+                                
+                                <h3>Десятки</h3>
+                                <p>20-twenty, 30-thirty, 40-forty, 50-fifty...</p>
+
+                                <h3>Дни недели</h3>
+                                <ul>
+                                    <li>Monday, Tuesday, Wednesday, Thursday, Friday</li>
+                                    <li>Saturday, Sunday — выходные</li>
+                                    <li>Weekend — выходные</li>
+                                </ul>
+                            `,
+                            code: `// Даты
+What's the date today? — Какое сегодня число?
+Today is Monday, January 15th.
+
+// Годы
+1995 — nineteen ninety-five
+2024 — twenty twenty-four
+
+// Время
+What time is it? — Который час?
+It's 3 o'clock. — 3 часа.
+It's half past 2. — Полтретьего.`
+                        }
+                    },
+                    {
+                        id: 'en0-4',
+                        title: 'Семья и люди',
+                        topic: 'Family',
+                        level: 'beginner',
+                        duration: '30 мин',
+                        description: 'Члены семьи, описание людей',
+                        content: {
+                            theory: `
+                                <h2>Семья и люди</h2>
+                                <h3>Члены семьи</h3>
+                                <ul>
+                                    <li>mother/mom, father/dad</li>
+                                    <li>parents — родители</li>
+                                    <li>brother, sister — брат, сестра</li>
+                                    <li>grandmother/grandma, grandfather/grandpa</li>
+                                    <li>husband, wife — муж, жена</li>
+                                </ul>
+
+                                <h3>Описание внешности</h3>
+                                <ul>
+                                    <li>tall/short — высокий/низкий</li>
+                                    <li>fat/thin — толстый/худой</li>
+                                    <li>young/old — молодой/старый</li>
+                                    <li>hair — волосы (long, short, curly)</li>
+                                </ul>
+                            `,
+                            code: `// Описание семьи
+I have a big family.
+My father is tall and strong.
+My mother has long dark hair.
+I have two brothers and one sister.
+
+// Вопросы
+How old are you? — Сколько тебе лет?
+I'm 20 years old.
+
+Do you have brothers or sisters?
+Yes, I have one brother. / No, I don't.`
+                        }
+                    }
+                ]
+            },
+
+            'english-1': {
+                name: 'Английский Level 1 (A2)',
+                icon: '🇬🇧',
+                lectures: [
+                    {
+                        id: 'en1-1',
+                        title: 'Present Simple',
+                        topic: 'Grammar',
+                        level: 'intermediate',
+                        duration: '40 мин',
+                        description: 'Настоящее простое время, правила и примеры',
+                        content: {
+                            theory: `
+                                <h2>Present Simple</h2>
+                                <h3>Когда используем</h3>
+                                <ul>
+                                    <li>Регулярные действия — I wake up at 7 AM</li>
+                                    <li>Факты — Water boils at 100°C</li>
+                                    <li>Расписания — The train leaves at 5 PM</li>
+                                    <li>Привычки — She drinks coffee every morning</li>
+                                </ul>
+
+                                <h3>Образование</h3>
+                                <p>I/You/We/They + verb</p>
+                                <p>He/She/It + verb + s/es</p>
+                            `,
+                            code: `// Утверждения
+I work in a bank.
+She works in a hospital.
+They live in London.
+
+// Отрицания
+I don't like coffee.
+He doesn't speak French.
+
+// Вопросы
+Do you play tennis?
+Does she know the answer?
+
+// Ответы
+Yes, I do. / No, I don't.
+Yes, she does. / No, she doesn't.`
+                        }
+                    },
+                    {
+                        id: 'en1-2',
+                        title: 'Past Simple',
+                        topic: 'Grammar',
+                        level: 'intermediate',
+                        duration: '45 мин',
+                        description: 'Прошедшее простое время, правильные и неправильные глаголы',
+                        content: {
+                            theory: `
+                                <h2>Past Simple</h2>
+                                <h3>Когда используем</h3>
+                                <p>Завершенные действия в прошлом с указанием времени.</p>
+                                
+                                <h3>Правильные глаголы</h3>
+                                <p>+ ed: work → worked, play → played</p>
+                                <p>y → ied: study → studied</p>
+
+                                <h3>Неправильные глаголы</h3>
+                                <p>go → went, eat → ate, see → saw, do → did</p>
+                            `,
+                            code: `// Правильные
+I watched TV yesterday.
+She studied English last night.
+
+// Неправильные
+I went to the cinema.
+He ate pizza.
+They saw a movie.
+
+// Вопросы
+Did you finish homework?
+Where did she go?
+
+// Ответы
+Yes, I did. / No, I didn't.`
+                        }
+                    },
+                    {
+                        id: 'en1-3',
+                        title: 'Future Simple',
+                        topic: 'Grammar',
+                        level: 'intermediate',
+                        duration: '40 мин',
+                        description: 'Будущее время, will и going to',
+                        content: {
+                            theory: `
+                                <h2>Future Simple</h2>
+                                <h3>Will</h3>
+                                <ul>
+                                    <li>Спонтанные решения — I'll help you!</li>
+                                    <li>Предсказания — It will rain tomorrow</li>
+                                    <li>Обещания — I will always love you</li>
+                                </ul>
+
+                                <h3>Going to</h3>
+                                <ul>
+                                    <li>Планы — I'm going to visit Paris</li>
+                                    <li>Намерения — She's going to study medicine</li>
+                                    <li>Очевидные предсказания — Look! It's going to rain</li>
+                                </ul>
+                            `,
+                            code: `// Will
+I think it will be sunny tomorrow.
+Don't worry, I'll call you later.
+Will you marry me?
+
+// Going to
+I'm going to buy a new car.
+Are you going to the party?
+She isn't going to work tomorrow.
+
+// Сравнение
+I'll have coffee. (решение сейчас)
+I'm going to have coffee. (план)`
+                        }
+                    },
+                    {
+                        id: 'en1-4',
+                        title: 'Путешествия',
+                        topic: 'Vocabulary',
+                        level: 'intermediate',
+                        duration: '50 мин',
+                        description: 'Аэропорт, отель, достопримечательности',
+                        content: {
+                            theory: `
+                                <h2>Путешествия</h2>
+                                <h3>В аэропорту</h3>
+                                <ul>
+                                    <li>check-in — регистрация</li>
+                                    <li>boarding pass — посадочный талон</li>
+                                    <li>gate — выход на посадку</li>
+                                    <li>baggage claim — получение багажа</li>
+                                    <li>customs — таможня</li>
+                                </ul>
+
+                                <h3>В отеле</h3>
+                                <ul>
+                                    <li>reception — ресепшн</li>
+                                    <li>single/double room — одноместный/двухместный</li>
+                                    <li>reservation — бронирование</li>
+                                    <li>room service — обслуживание номеров</li>
+                                </ul>
+                            `,
+                            code: `// Диалог в отеле
+Receptionist: Good afternoon! How can I help you?
+Guest: I have a reservation. The name is Smith.
+R: Yes, Mr. Smith. Room 205. Here's your key.
+G: Thank you. What time is breakfast?
+R: From 7 to 10 AM in the restaurant.
+
+// Полезные фразы
+Where is...? — Где находится...?
+How much is...? — Сколько стоит...?
+I'd like to... — Я бы хотел...`
+                        }
+                    }
+                ]
+            },
+
+            'ielts': {
+                name: 'IELTS Подготовка',
+                icon: '🎓',
+                lectures: [
+                    {
+                        id: 'ielts-1',
+                        title: 'Структура IELTS',
+                        topic: 'Overview',
+                        level: 'intermediate',
+                        duration: '40 мин',
+                        description: 'Формат экзамена, оценивание, стратегии',
+                        content: {
+                            theory: `
+                                <h2>Структура IELTS</h2>
+                                <h3>Форматы</h3>
+                                <ul>
+                                    <li><strong>Academic</strong> — для поступления в университет</li>
+                                    <li><strong>General Training</strong> — для иммиграции и работы</li>
+                                </ul>
+
+                                <h3>Разделы (все по 9 баллов)</h3>
+                                <ul>
+                                    <li><strong>Listening</strong> — 40 мин, 4 секции</li>
+                                    <li><strong>Reading</strong> — 60 мин, 3 текста</li>
+                                    <li><strong>Writing</strong> — 60 мин, 2 задания</li>
+                                    <li><strong>Speaking</strong> — 11-14 мин, 3 части</li>
+                                </ul>
+
+                                <h3>Шкала оценивания</h3>
+                                <p>Band 9 — Expert, Band 7 — Good, Band 6 — Competent, Band 5 — Modest</p>
+                            `,
+                            code: `// Стратегия Listening
+1. Читайте вопросы заранее
+2. Предугадывайте ответы (какая часть речи?)
+3. Следите за перефразированием
+4. Не застревайте на одном вопросе
+5. Проверяйте грамматику ответов
+
+// Стратегия Reading
+1. Skimming — общее понимание
+2. Scanning — поиск конкретной инфо
+3. Учите синонимы
+4. Управляйте временем (20 мин на текст)`
+                        }
+                    },
+                    {
+                        id: 'ielts-2',
+                        title: 'Writing Task 1 Academic',
+                        topic: 'Writing',
+                        level: 'advanced',
+                        duration: '50 мин',
+                        description: 'Описание графиков, диаграмм, процессов',
+                        content: {
+                            theory: `
+                                <h2>Writing Task 1 Academic</h2>
+                                <h3>Типы заданий</h3>
+                                <ul>
+                                    <li>Line graph — линейный график</li>
+                                    <li>Bar chart — столбчатая диаграмма</li>
+                                    <li>Pie chart — круговая диаграмма</li>
+                                    <li>Table — таблица</li>
+                                    <li>Diagram/Process — процесс</li>
+                                    <li>Map — карта</li>
+                                </ul>
+
+                                <h3>Структура (150+ слов, 20 мин)</h3>
+                                <p><strong>Introduction:</strong> перефразировать задание</p>
+                                <p><strong>Overview:</strong> 2 главных тренда/особенности</p>
+                                <p><strong>Body 1:</strong> детали, сравнения</p>
+                                <p><strong>Body 2:</strong> детали, сравнения</p>
+                            `,
+                            code: `// Полезные фразы
+Introduction:
+The graph shows/illustrates/compares...
+Overall, it is clear that...
+
+Trends:
+increased/rose/grew significantly
+decreased/fell/dropped sharply
+remained stable/constant
+reached a peak/plateau
+fluctuated considerably
+
+Comparisons:
+considerably/substantially higher than
+slightly/marginally lower than
+in contrast to
+compared to`
+                        }
+                    },
+                    {
+                        id: 'ielts-3',
+                        title: 'Writing Task 2',
+                        topic: 'Writing',
+                        level: 'advanced',
+                        duration: '60 мин',
+                        description: 'Эссе: структура, аргументация, лексика',
+                        content: {
+                            theory: `
+                                <h2>Writing Task 2</h2>
+                                <h3>Типы эссе</h3>
+                                <ul>
+                                    <li>Opinion (Agree/Disagree) — согласен/не согласен</li>
+                                    <li>Discussion (Discuss both views) — обсудить обе точки зрения</li>
+                                    <li>Problem/Solution — проблема и решение</li>
+                                    <li>Advantages/Disadvantages — преимущества и недостатки</li>
+                                    <li>Direct Question — прямой вопрос</li>
+                                </ul>
+
+                                <h3>Структура (250+ слов, 40 мин)</h3>
+                                <p><strong>Introduction:</strong> 2 предложения — перефраз + тезис</p>
+                                <p><strong>Body 1:</strong> аргумент + пример</p>
+                                <p><strong>Body 2:</strong> аргумент + пример</p>
+                                <p><strong>Conclusion:</strong> перефраз тезиса</p>
+                            `,
+                            code: `// Шаблоны
+Introduction:
+It is often argued that... This essay agrees/disagrees...
+While some people think..., I believe that...
+
+Body Paragraphs:
+Firstly,... For example,... Therefore,...
+Secondly,... This is because... As a result,...
+
+Conclusion:
+In conclusion,... Overall,...
+
+// Cohesive devices
+Furthermore, Moreover, In addition
+However, Nevertheless, On the other hand
+Consequently, As a result, Therefore
+In conclusion, To sum up`
+                        }
+                    },
+                    {
+                        id: 'ielts-4',
+                        title: 'Speaking Test',
+                        topic: 'Speaking',
+                        level: 'advanced',
+                        duration: '45 мин',
+                        description: '3 части разговорного теста, стратегии',
+                        content: {
+                            theory: `
+                                <h2>Speaking Test</h2>
+                                <h3>Part 1 (4-5 мин)</h3>
+                                <p>Знакомство, вопросы о себе, хобби, работа/учеба, hometown.</p>
+                                <p>Отвечайте полно: 2-3 предложения, не одно слово!</p>
+
+                                <h3>Part 2 (3-4 мин)</h3>
+                                <p>Individual long turn — говорите 1-2 минуты по карточке.</p>
+                                <ul>
+                                    <li>1 минута на подготовку (запишите идеи)</li>
+                                    <li>2 минуты монолога</li>
+                                    <li>1-2 вопроса следом</li>
+                                </ul>
+
+                                <h3>Part 3 (4-5 мин)</h3>
+                                <p>Abstract discussion — обсуждение абстрактных тем, связанных с Part 2.</p>
+                            `,
+                            code: `// Part 2 структура (PEEP)
+P - Point (ответ на вопрос)
+E - Explanation (объяснение)
+E - Example (пример)
+P - Personal opinion/feeling
+
+// Полезные фразы
+I'd like to talk about...
+The reason why... is that...
+This reminds me of the time when...
+If I had to choose, I'd say...
+
+// Part 3
+That's an interesting question...
+From my perspective...
+I reckon that...
+It depends on...`
+                        }
+                    }
+                ]
+            },
+
+            'toefl': {
+                name: 'TOEFL Подготовка',
+                icon: '📝',
+                lectures: [
+                    {
+                        id: 'toefl-1',
+                        title: 'Структура TOEFL iBT',
+                        topic: 'Overview',
+                        level: 'intermediate',
+                        duration: '35 мин',
+                        description: 'Формат iBT, секции, баллы, стратегии',
+                        content: {
+                            theory: `
+                                <h2>Структура TOEFL iBT</h2>
+                                <h3>Общая информация</h3>
+                                <p>Internet-based test, длительность ~3 часа, максимум 120 баллов.</p>
+
+                                <h3>Секции</h3>
+                                <ul>
+                                    <li><strong>Reading</strong> — 54-72 мин, 3-4 текста, 30-40 вопросов</li>
+                                    <li><strong>Listening</strong> — 41-57 мин, лекции и диалоги, 28-39 вопросов</li>
+                                    <li><strong>Speaking</strong> — 17 мин, 4 задания</li>
+                                    <li><strong>Writing</strong> — 50 мин, 2 задания</li>
+                                </ul>
+
+                                <h3>Оценивание</h3>
+                                <p>Каждая секция 0-30 баллов. Хороший результат: 90+, Отличный: 100+.</p>
+                            `,
+                            code: `// Стратегия Reading
+1. Читайте первый и последний абзац целиком
+2. В остальных — topic sentence (первое предложение)
+3. Отвечайте на вопросы по одному параграфу
+4. Summary question — оставьте на конец
+5. Не зная слово, догадывайтесь по контексту
+
+// Стратегия Listening
+1. Делайте заметки (ключевые слова)
+2. Обращайте внимание на структуру лекции
+3. Сигнальные слова: however, therefore, for example
+4. Speaker's attitude — тон голоса важен`
+                        }
+                    },
+                    {
+                        id: 'toefl-2',
+                        title: 'Integrated Writing',
+                        topic: 'Writing',
+                        level: 'advanced',
+                        duration: '55 мин',
+                        description: 'Сочетание чтения и аудирования в письме',
+                        content: {
+                            theory: `
+                                <h2>Integrated Writing</h2>
+                                <h3>Задание</h3>
+                                <p>3 мин чтение → 2 мин аудирование (лекция противоречит тексту) → 20 мин письмо.</p>
+
+                                <h3>Структура (150-225 слов)</h3>
+                                <p><strong>Introduction:</strong> текст говорит X, лектор это опровергает</p>
+                                <p><strong>Body 1:</strong> точка из текста → контраргумент лектора</p>
+                                <p><strong>Body 2:</strong> точка из текста → контраргумент лектора</p>
+                                <p><strong>Body 3:</strong> точка из текста → контраргумент лектора</p>
+
+                                <h3>Важно</h3>
+                                <p>Не выражайте своё мнение! Только summarize and contrast.</p>
+                            `,
+                            code: `// Шаблон
+Introduction:
+The reading passage discusses [3 points], suggesting that... 
+However, the lecturer casts doubt on these claims, arguing that...
+
+Body:
+First, the author states that... [detail]. 
+The lecturer challenges this by explaining that... [detail].
+
+Second, according to the text... 
+Conversely, the professor points out that...
+
+Finally, the passage claims that... 
+In contrast, the speaker notes that...
+
+// Полезные глаголы
+The lecturer: challenges, refutes, contradicts, casts doubt on
+The author: claims, suggests, argues, states, believes`
+                        }
+                    },
+                    {
+                        id: 'toefl-3',
+                        title: 'Independent Writing',
+                        topic: 'Writing',
+                        level: 'advanced',
+                        duration: '50 мин',
+                        description: 'Эссе на основе личного опыта',
+                        content: {
+                            theory: `
+                                <h2>Independent Writing</h2>
+                                <h3>Задание</h3>
+                                <p>30 мин, 300+ слов. Выразить и обосновать своё мнение.</p>
+
+                                <h3>Типы вопросов</h3>
+                                <ul>
+                                    <li>Agree/Disagree — согласны ли</li>
+                                    <li>Preference — что предпочитаете</li>
+                                    <li>If/Imaginary — что бы вы сделали</li>
+                                    <li>Description/Explanation — объясните</li>
+                                </ul>
+
+                                <h3>Структура</h3>
+                                <p>Introduction (thesis statement) + 2 Body paragraphs + Conclusion</p>
+                            `,
+                            code: `// Шаблон согласия
+I strongly agree with the statement that... for several reasons.
+
+First of all,... [reason + example]. 
+For instance,... [specific example].
+
+Secondly,... [reason + example]. 
+To be more specific,... [details].
+
+In conclusion, based on the reasons mentioned above, I believe that...
+
+// Transition words
+To begin with, Furthermore, Moreover
+In addition, Consequently, Therefore
+For example, For instance, To illustrate
+In conclusion, To sum up, All in all`
+                        }
+                    },
+                    {
+                        id: 'toefl-4',
+                        title: 'Speaking Section',
+                        topic: 'Speaking',
+                        level: 'advanced',
+                        duration: '45 мин',
+                        description: '4 задания: independent и integrated',
+                        content: {
+                            theory: `
+                                <h2>Speaking Section</h2>
+                                <h3>Task 1 — Independent</h3>
+                                <p>15 сек подготовка, 45 сек ответ. Личное мнение/опыт.</p>
+
+                                <h3>Task 2 — Integrated (Reading + Listening)</h3>
+                                <p>Короткий текст (45 сек) → диалог → summarize opinion.</p>
+
+                                <h3>Task 3 — Integrated (Reading + Listening)</h3>
+                                <p>Academic text → lecture → explain concept.</p>
+
+                                <h3>Task 4 — Integrated (Listening only)</h3>
+                                <p>Academic lecture → summarize main points and examples.</p>
+                            `,
+                            code: `// Task 1 структура (45 сек)
+State opinion: I believe that...
+Reason 1: First of all...
+Example: For example...
+Reason 2: Secondly...
+Conclusion: Therefore...
+
+// Task 2-4 структура
+The reading passage discusses...
+The listening material provides...
+The professor gives an example of...
+
+// Time management
+Task 1: 15 prep / 45 speak
+Task 2: 30 prep / 60 speak  
+Task 3: 30 prep / 60 speak
+Task 4: 20 prep / 60 speak`
+                        }
+                    }
+                ]
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            currentUser = Storage.current();
+            updateNav();
+            showSubject('data-science');
+        });
+
+        function updateNav() {
+            const navUser = document.getElementById('navUser');
+            if (currentUser) {
+                navUser.innerHTML = `
+                    <div class="user-avatar">${currentUser.name[0]}</div>
+                    <button class="btn btn-outline" onclick="logout()">Выйти</button>
+                `;
+            } else {
+                navUser.innerHTML = `
+                    <button class="btn btn-primary" onclick="openAuthModal()">Войти</button>
+                `;
+            }
+        }
+
+        function showSubject(subjectId) {
+            currentSubject = subjectId;
+            const subject = subjectsData[subjectId];
+            
+            // Update subject tabs
+            const tabsHtml = Object.keys(subjectsData).map(key => {
+                const s = subjectsData[key];
+                const isActive = key === subjectId;
+                return `<button class="subject-tab ${isActive ? 'active' : ''}" onclick="showSubject('${key}')">
+                    ${s.icon} ${s.name}
+                </button>`;
+            }).join('');
+            
+            const content = document.getElementById('mainContent');
+            content.innerHTML = `
+                <div class="subject-tabs">${tabsHtml}</div>
+                
+                <div class="page-header">
+                    <h1>${subject.icon} ${subject.name}</h1>
+                    <p>Выберите лекцию для изучения</p>
+                </div>
+                
+                <div class="lectures-grid">
+                    ${subject.lectures.map(l => createLectureCard(l)).join('')}
+                </div>
+            `;
+        }
+
+        function createLectureCard(lecture) {
+            const levelClass = `level-${lecture.level}`;
+            const levelText = lecture.level === 'beginner' ? 'Начинающий' : 
+                             lecture.level === 'intermediate' ? 'Средний' : 'Продвинутый';
+            
+            return `
+                <div class="lecture-card" onclick="openLecture('${lecture.id}')">
+                    <span class="level-badge ${levelClass}">${levelText}</span>
+                    <div class="topic-tag">${lecture.topic}</div>
+                    <h3>${lecture.title}</h3>
+                    <p>${lecture.description}</p>
+                    <div class="lecture-meta">
+                        <span class="duration">⏱️ ${lecture.duration}</span>
+                        <button class="watch-btn" onclick="event.stopPropagation(); openLecture('${lecture.id}')">
+                            ▶ Смотреть
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openLecture(lectureId) {
+            if (!currentUser) {
+                openAuthModal();
+                return;
+            }
+            
+            // Find lecture in all subjects
+            for (let subjectId in subjectsData) {
+                const lecture = subjectsData[subjectId].lectures.find(l => l.id === lectureId);
+                if (lecture) {
+                    currentLecture = lecture;
+                    break;
+                }
+            }
+            
+            if (!currentLecture) return;
+
+            const isEnglish = currentLecture.id.startsWith('en');
+            
+            document.getElementById('lectureTheory').innerHTML = currentLecture.content.theory;
+            document.getElementById('lectureCode').innerHTML = isEnglish ? `
+                <div class="notebook-container">
+                    <div class="notebook-header">
+                        <span class="notebook-title">📝 Мои заметки по лекции</span>
+                        <button class="btn btn-primary" onclick="saveNotes()" style="padding: 8px 20px; font-size: 0.9em;">Сохранить</button>
+                    </div>
+                    <textarea class="notebook-area" id="notesArea" placeholder="Ваши заметки здесь...">${getSavedNotes()}</textarea>
+                </div>
+            ` : `
+                <div class="code-editor-full">
+                    <div class="editor-toolbar">
+                        <span style="color: #a78bfa;">💻 Редактор кода</span>
+                        <button class="copy-btn" onclick="copyCode()">Копировать всё</button>
+                    </div>
+                    <textarea class="editor-textarea" id="codeEditor">${currentLecture.content.code}</textarea>
+                </div>
+                <div class="editor-actions">
+                    <button class="btn btn-primary" onclick="runCode()">▶ Запустить</button>
+                    <button class="btn btn-outline" onclick="saveCode()">💾 Сохранить</button>
+                    <button class="btn btn-outline" onclick="resetCode()">↺ Сбросить</button>
+                </div>
+                <div class="output-panel" id="outputPanel">
+                    <div style="color: #4ade80; margin-bottom: 10px; font-weight: 600;">✅ Результат выполнения:</div>
+                    <pre id="outputContent" style="margin: 0; color: #94a3b8;"></pre>
+                </div>
+            `;
+
+            switchLectureTab('theory');
+            document.getElementById('lectureModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLectureModal() {
+            document.getElementById('lectureModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentLecture = null;
+        }
+
+        function switchLectureTab(tab) {
+            document.querySelectorAll('.lecture-nav .nav-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (tab === 'theory') {
+                document.getElementById('lectureTheory').style.display = 'block';
+                document.getElementById('lectureCode').classList.remove('active');
+            } else {
+                document.getElementById('lectureTheory').style.display = 'none';
+                document.getElementById('lectureCode').classList.add('active');
+            }
+        }
+
+        function copyCode() {
+            const code = document.getElementById('codeEditor').value;
+            navigator.clipboard.writeText(code);
+            showToast('Код скопирован!');
+        }
+
+        function runCode() {
+            const outputPanel = document.getElementById('outputPanel');
+            const outputContent = document.getElementById('outputContent');
+            
+            outputPanel.classList.add('active');
+            outputContent.textContent = '⏳ Выполняется...\n';
+            
+            setTimeout(() => {
+                // Simulate different outputs based on lecture
+                let result = '';
+                if (currentLecture.id.includes('android')) {
+                    result = `Build successful
+APK generated: app-debug.apk
+Installation complete
+App launched on emulator`;
+                } else if (currentLecture.id.includes('frontend')) {
+                    result = `> npm start
+Starting development server...
+Compiled successfully!
+
+You can now view app in the browser.
+  Local:            http://localhost:3000
+  On Your Network:  http://192.168.1.5:3000`;
+                } else {
+                    result = `Python 3.9.7 (default, Sep 16 2021, 13:09:58)
+>>> import pandas as pd
+>>> df = pd.DataFrame({'A': [1, 2, 3], 'B': [4, 5, 6]})
+>>> df.describe()
+         A    B
+count  3.0  3.0
+mean   2.0  5.0
+std    1.0  1.0
+min    1.0  4.0
+25%    1.5  4.5
+50%    2.0  5.0
+75%    2.5  5.5
+max    3.0  6.0`;
+                }
+                outputContent.textContent = result;
+            }, 800);
+        }
+
+        function saveCode() {
+            if (!currentUser || !currentLecture) return;
+            const code = document.getElementById('codeEditor').value;
+            const saved = JSON.parse(localStorage.getItem('amrx_code') || '{}');
+            if (!saved[currentUser.email]) saved[currentUser.email] = {};
+            saved[currentUser.email][currentLecture.id] = code;
+            localStorage.setItem('amrx_code', JSON.stringify(saved));
+            showToast('Код сохранен!');
+        }
+
+        function resetCode() {
+            if (confirm('Сбросить код к исходному?')) {
+                document.getElementById('codeEditor').value = currentLecture.content.code;
+                showToast('Код сброшен');
+            }
+        }
+
+        function saveNotes() {
+            if (!currentUser || !currentLecture) return;
+            const notes = document.getElementById('notesArea').value;
+            const saved = JSON.parse(localStorage.getItem('amrx_notes') || '{}');
+            if (!saved[currentUser.email]) saved[currentUser.email] = {};
+            saved[currentUser.email][currentLecture.id] = notes;
+            localStorage.setItem('amrx_notes', JSON.stringify(saved));
+            showToast('Заметки сохранены!');
+        }
+
+        function getSavedNotes() {
+            if (!currentUser || !currentLecture) return '';
+            const saved = JSON.parse(localStorage.getItem('amrx_notes') || '{}');
+            return saved[currentUser.email]?.[currentLecture.id] || '';
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                z-index: 4000;
+                animation: fadeIn 0.3s ease;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function setMainTab(tab) {
+            mainTab = tab;
+            document.querySelectorAll('.nav-center .nav-tab').forEach(t => {
+                t.classList.remove('active');
+                if (t.textContent.toLowerCase().includes(tab === 'lectures' ? 'лекции' : tab === 'tests' ? 'тесты' : 'практика')) {
+                    t.classList.add('active');
+                }
+            });
+            
+            if (tab !== 'lectures') {
+                document.getElementById('mainContent').innerHTML = `
+                    <div style="text-align: center; padding: 100px; color: #64748b;">
+                        <h2>${tab === 'tests' ? '📝' : '💻'} Раздел в разработке</h2>
+                        <p>${tab === 'tests' ? 'Тесты' : 'Практические задания'} появятся здесь скоро</p>
+                        <button class="btn btn-primary" onclick="setMainTab('lectures')" style="margin-top: 20px;">
+                            Вернуться к лекциям
+                        </button>
+                    </div>
+                `;
+            } else {
+                showSubject(currentSubject);
+            }
+        }
+
+        // Auth functions
+        function openAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function toggleAuthMode() {
+            isLogin = !isLogin;
+            document.getElementById('authTitle').textContent = isLogin ? 'Вход' : 'Регистрация';
+            document.getElementById('authSubmit').textContent = isLogin ? 'Войти' : 'Зарегистрироваться';
+            document.getElementById('authFooterText').textContent = isLogin ? 'Нет аккаунта?' : 'Уже есть аккаунт?';
+            document.getElementById('authToggle').textContent = isLogin ? 'Зарегистрироваться' : 'Войти';
+            document.getElementById('nameField').classList.toggle('hidden', isLogin);
+        }
+
+        document.getElementById('authForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('userEmail').value;
+            const password = document.getElementById('userPassword').value;
+            
+            if (isLogin) {
+                const users = Storage.users();
+                const user = users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    Storage.setCurrent(user);
+                    currentUser = user;
+                    closeAuthModal();
+                    updateNav();
+                    showSubject(currentSubject);
+                } else {
+                    alert('Неверный email или пароль');
+                }
+            } else {
+                const name = document.getElementById('userName').value;
+                const users = Storage.users();
+                if (users.find(u => u.email === email)) {
+                    alert('Пользователь уже существует');
+                    return;
+                }
+                const newUser = { name, email, password };
+                users.push(newUser);
+                Storage.saveUsers(users);
+                Storage.setCurrent(newUser);
+                currentUser = newUser;
+                closeAuthModal();
+                updateNav();
+                showSubject(currentSubject);
+            }
+        });
+
+        function logout() {
+            Storage.setCurrent(null);
+            currentUser = null;
+            updateNav();
+            showSubject(currentSubject);
+        }
+
+        // Close modals
+        document.getElementById('authModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeAuthModal();
+        });
+        
+        document.getElementById('lectureModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeLectureModal();
+        });
+    </script>
+</body>
+</html>
